@@ -6,7 +6,7 @@
 import { readFile } from "node:fs/promises";
 import { basename } from "node:path";
 
-const BASE = (process.env.API_BASE_URL || "https://zllookup.com").replace(/\/$/, "");
+const BASE = (process.env.API_BASE_URL || "https://api.zllookup.com").replace(/\/$/, "");
 const KEY = process.env.ZLLOOKUP_API_KEY || "";
 const MODE = process.env.MODE || "bulk";
 const DEFAULT_SERVICE = {bulk: "zalo_profile_batch"};

@@ -3,7 +3,7 @@
 Output the registration status, and provide account identifier, avatar URL, and avatar profile fields when available. This is the official ZL Lookup example repository for asynchronous bulk file tasks, with runnable clients in seven languages.
 
 - **API documentation:** https://zllookup.com/api-docs
-- **API base URL:** `https://zllookup.com`
+- **API base URL:** `https://api.zllookup.com`
 - **Authentication:** `X-API-Key` header
 - **Get an API key:** https://zllookup.com/register?utm_source=github&utm_medium=referral&utm_campaign=zllookup_zalo-bulk-profile-api
 - **Pricing:** https://zllookup.com/pricing
@@ -27,7 +27,7 @@ When a task has billable results, at least the minimum billable count is charged
 ### Submit a task — `POST /api/v1/bulk-tasks`
 
 ```bash
-curl -X POST "https://zllookup.com/api/v1/bulk-tasks" \
+curl -X POST "https://api.zllookup.com/api/v1/bulk-tasks" \
   -H "X-API-Key: sk_your_api_key" \
   -F service_type=zalo_profile_batch \
   -F country=US \
@@ -60,7 +60,7 @@ curl -X POST "https://zllookup.com/api/v1/bulk-tasks" \
 ### Check the task — `GET /api/v1/bulk-tasks/{id}`
 
 ```bash
-curl "https://zllookup.com/api/v1/bulk-tasks/TASK_ID" \
+curl "https://api.zllookup.com/api/v1/bulk-tasks/TASK_ID" \
   -H "X-API-Key: sk_your_api_key"
 ```
 
