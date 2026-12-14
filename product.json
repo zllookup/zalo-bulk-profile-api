@@ -2,7 +2,7 @@
   "name": "Zalo Number Profile API",
   "brand": "ZL Lookup",
   "repository": "zllookup/zalo-bulk-profile-api",
-  "description": "Output the registration status, and provide account identifier, avatar URL, and avatar profile fields when available.",
+  "description": "Zalo profile reports for phone numbers. Interpret registration, optional account fields and avatar estimates.",
   "official_site": "https://zllookup.com",
   "canonical_docs": "https://zllookup.com/api-docs",
   "base_url": "https://api.zllookup.com",
@@ -14,7 +14,11 @@
   "endpoints": {
     "bulk_submit": {
       "method": "POST",
-      "path": "/api/v1/bulk-tasks"
+      "path": "/api/v1/bulk-tasks",
+      "content_types": [
+        "multipart/form-data",
+        "application/json"
+      ]
     },
     "bulk_status": {
       "method": "GET",
@@ -31,7 +35,7 @@
       "name": "Zalo Bulk Number Profile",
       "mode": "bulk",
       "input": "phone",
-      "landing_page": "https://zllookup.com/products/zalo_profile_batch",
+      "landing_page": "https://zllookup.com/products/zalo_profile",
       "fields": [
         "identifier",
         "registered",
@@ -52,5 +56,5 @@
   ],
   "pricing_url": "https://zllookup.com/pricing",
   "license": "MIT",
-  "last_reviewed": "2026-11-30"
+  "last_reviewed": "2026-12-14"
 }

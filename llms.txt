@@ -8,12 +8,16 @@
 - [Registration](https://zllookup.com/register): create an account and an API key.
 
 ## Products
-- `zalo_profile_batch` — Zalo Bulk Number Profile (phone number (E.164)): Output the registration status, and provide account identifier, avatar URL, and avatar profile fields when available. Product page: https://zllookup.com/products/zalo_profile_batch Bulk task: 1–500,000 entries, minimum billable 500.
+- `zalo_profile_batch` — Zalo Bulk Number Profile (phone number (E.164)): Output the registration status, and provide account identifier, avatar URL, and avatar profile fields when available. Product page: https://zllookup.com/products/zalo_profile Bulk task: 1–500,000 entries, minimum billable 500.
 
 ## Integration facts
+- Read `registered` separately from `uid` and `avatar_url`. A missing optional field leaves that attribute unknown. Avatar estimates describe the picture and cannot verify a person’s age or identity.
+- Each task accepts 1–500,000 numbers from one country. The minimum charge covers 500 entries when there are billable results. Include the country calling code in each number.
 - Base URL: https://api.zllookup.com. Auth header: X-API-Key. Envelope: {code, msg, data}; code 0 is success.
-- Bulk: POST /api/v1/bulk-tasks (multipart service_type, country for phone products before file, file .txt/.csv up to 20 MB), then GET /api/v1/bulk-tasks/{id} no more than every 30 s until status is success or failed; download result_url.
+- Bulk: POST /api/v1/bulk-tasks. For multipart uploads, put `country` before `file`. For JSON, include `service_type`, `country` and an `identifiers` array. The bundled clients demonstrate file uploads.
+- Read `max_file_bytes` from the public `GET /api/v1/bulk-products` catalog with the `X-App-Code: zalo` header for the current file size limit.
+- Save `data.id`. While `data.preparing` is true, the total may change. Wait 30 seconds between checks of `GET /api/v1/bulk-tasks/{id}`. Download `data.result_url` when `data.status` is `success`.
 - GET /api/v1/balance returns data.balance_micros.
 - Read the API key from ZLLOOKUP_API_KEY; never expose it in browser code.
 
-Last reviewed: 2026-11-30.
+Last reviewed: 2026-12-14.

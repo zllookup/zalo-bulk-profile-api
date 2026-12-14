@@ -1,6 +1,8 @@
 # Zalo Number Profile API | ZL Lookup
 
-Output the registration status, and provide account identifier, avatar URL, and avatar profile fields when available. This is the official ZL Lookup example repository for asynchronous bulk file tasks, with runnable clients in seven languages.
+Zalo profile reports for phone numbers. Interpret registration, optional account fields and avatar estimates.
+
+Read `registered` separately from `uid` and `avatar_url`. A missing optional field leaves that attribute unknown. Avatar estimates describe the picture and cannot verify a person’s age or identity.
 
 - **API documentation:** https://zllookup.com/api-docs
 - **API base URL:** `https://api.zllookup.com`
@@ -12,7 +14,7 @@ Output the registration status, and provide account identifier, avatar URL, and 
 
 | Product | Code | How it runs | Input | Product page |
 |---|---|---|---|---|
-| Zalo Bulk Number Profile | `zalo_profile_batch` | Bulk file task | phone number (E.164) | https://zllookup.com/products/zalo_profile_batch |
+| Zalo Bulk Number Profile | `zalo_profile_batch` | Bulk task (file or JSON) | phone number (E.164) | https://zllookup.com/products/zalo_profile |
 
 ## Zalo Bulk Number Profile (`zalo_profile_batch`)
 
@@ -25,6 +27,10 @@ Output the registration status, and provide account identifier, avatar URL, and 
 When a task has billable results, at least the minimum billable count is charged (0 = only the billable results). A task with no billable results is refunded in full.
 
 ### Submit a task — `POST /api/v1/bulk-tasks`
+
+Each task accepts 1–500,000 numbers from one country. The minimum charge covers 500 entries when there are billable results. Include the country calling code in each number.
+
+For multipart uploads, put `country` before `file`. For JSON, include `service_type`, `country` and an `identifiers` array. The bundled clients demonstrate file uploads.
 
 ```bash
 curl -X POST "https://api.zllookup.com/api/v1/bulk-tasks" \
@@ -88,7 +94,7 @@ curl "https://api.zllookup.com/api/v1/bulk-tasks/TASK_ID" \
 }
 ```
 
-`status` is `processing`, `success` or `failed`. Poll no more often than every 30 seconds; when it is `success`, download `result_url`.
+Save `data.id`. While `data.preparing` is true, the total may change. Wait 30 seconds between checks of `GET /api/v1/bulk-tasks/{id}`. Download `data.result_url` when `data.status` is `success`.
 
 **Result columns**
 
@@ -105,7 +111,7 @@ curl "https://api.zllookup.com/api/v1/bulk-tasks/TASK_ID" \
 
 ## Limits, timeouts and errors
 
-- **Bulk files:** `.txt` or `.csv`, one identifier per line, up to 20 MB. An optional `Idempotency-Key` header (up to 128 characters) returns the original task when a submit is replayed.
+- **Bulk files:** `.txt` or `.csv`, one identifier per line. Read `max_file_bytes` from the public `GET /api/v1/bulk-products` catalog with the `X-App-Code: zalo` header for the current file size limit. An optional `Idempotency-Key` header (up to 128 characters) returns the original task when a submit is replayed.
 - Unused reserved balance is refunded when a task settles.
 - `GET /api/v1/balance` returns the balance in USD micros (`data.balance_micros`, 1,000,000 = USD 1).
 
@@ -163,4 +169,4 @@ Process only identifiers you are authorized to check and follow applicable priva
 
 ---
 
-*Last reviewed: 2026-11-30 · Maintained by ZL Lookup.*
+*Last reviewed: 2026-12-14 · Maintained by ZL Lookup.*
